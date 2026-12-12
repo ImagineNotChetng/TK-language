@@ -110,3 +110,140 @@ std::optional<AllocationId> analyzeUAF::resolvePointer(VariableId id) const {
 }
 
 
+
+UAFResult analyzeUAF::analyzePointer(
+    VariableId id,
+    const MemoryState& state
+) const
+{
+    const PointerInfo* pointer = state.getPointer(id);
+
+    if (pointer == nullptr)
+        return UAFResult::UNKNOWN;
+
+    if (pointer->state == PointerState::NULLPTR)
+        return UAFResult::SAFE;
+
+    if (pointer->state == PointerState::DANGLING)
+        return UAFResult::USE_AFTER_FREE;
+
+    if (
+        pointer->state != PointerState::VALID ||
+        pointer->targets.empty()
+    )
+        return UAFResult::UNKNOWN;
+
+    bool hasLive = false;
+    bool hasFreed = false;
+    bool hasMaybeFreed = false;
+    bool hasUnknown = false;
+
+    for (AllocationId allocationId : pointer->targets)
+    {
+        auto it = state.allocations.find(allocationId);
+
+        if (it == state.allocations.end())
+        {
+            hasUnknown = true;
+            continue;
+        }
+
+        switch (it->second.state)
+        {
+            case AllocationState::LIVE:
+                hasLive = true;
+                break;
+
+            case AllocationState::FREED:
+                hasFreed = true;
+                break;
+
+            case AllocationState::MAYBE_FREED:
+                hasMaybeFreed = true;
+                break;
+
+            case AllocationState::ESCAPED:
+            case AllocationState::UNKNOWN:
+                hasUnknown = true;
+                break;
+        }
+    }
+
+    if (hasFreed || hasMaybeFreed)
+    {
+        if (
+            !hasLive &&
+            !hasUnknown &&
+            !hasMaybeFreed &&
+            !pointer->mayBeNull
+        )
+            return UAFResult::USE_AFTER_FREE;
+
+        return UAFResult::POSSIBLE_UAF;
+    }
+
+    if (hasUnknown)
+        return UAFResult::UNKNOWN;
+
+    if (hasLive)
+        return UAFResult::SAFE;
+
+    return UAFResult::UNKNOWN;
+}
+
+UAFResult analyzeUAF::analyzeInstruction(
+    const IRInstruction& instruction,
+    const MemoryState& state
+) const
+{
+    switch (instruction.opcode)
+    {
+        case IRcode::LOAD:
+        {
+            if (
+                instruction.operands.size() != 1 ||
+                instruction.operands[0].type != IRType::PTR
+            )
+                return UAFResult::UNKNOWN;
+
+            const VariableId pointerId =
+                instruction.operands[0].id;
+
+            return analyzePointer(pointerId, state);
+        }
+
+        case IRcode::STORE:
+        {
+            if (
+                instruction.operands.size() != 2 ||
+                instruction.operands[0].type != IRType::PTR
+            ) {
+                return UAFResult::UNKNOWN;
+
+            const VariableId pointerId =
+                instruction.operands[0].id;
+
+            return analyzePointer(pointerId, state);
+            }
+        }
+
+        case IRcode::CALL:
+        {
+            for (const IRValue& operand : instruction.operands)
+            {
+                if (operand.type != IRType::PTR) {
+                    continue;
+
+                return UAFResult::UNKNOWN;
+                }
+            }
+
+            return UAFResult::SAFE;
+        }
+
+        default:
+            return UAFResult::SAFE;
+    }
+}
+
+
