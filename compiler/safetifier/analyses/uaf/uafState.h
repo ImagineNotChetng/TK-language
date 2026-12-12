@@ -14,5 +14,13 @@ struct FreeInfo {
     cfg::blockId block;
 };
 
+struct UAFDiagnostic {
+    UAFResult result;
+
+    VariableId pointer;
+    AllocationId allocation;
+
+    cfg::blockId block;
+};
 
 

@@ -1,6 +1,7 @@
 #pragma once 
 #include "safetifier/state/memory_state.h"
 #include "safetifier/CFG/engine/edge.h"
+#include "ir/ir.hxx"
 
 class analyzeUAF {
     private:
@@ -15,5 +16,8 @@ class analyzeUAF {
     std::optional<AllocationId> resolvePointer(
         VariableId id
     ) const;
+    UAFResult analyzeInstruction(
+        const IRInstruction& instruction,
+         const MemoryState& state) const;
 
 };

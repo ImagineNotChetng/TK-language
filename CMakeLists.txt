@@ -52,6 +52,7 @@ target_include_directories(tklc PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/parser
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/ir
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/safetifier
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/ast
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler
 )
 
