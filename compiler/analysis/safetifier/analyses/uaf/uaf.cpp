@@ -297,3 +297,93 @@ default: {
 
 return UAFResult::UNKNOWN;
 }
+
+
+UAFResult analyzeUAF::analyzeFree(
+    VariableId id, 
+    const MemoryState &state
+) const
+{
+    bool hasLive = false;
+    bool hasFreed = false;
+    bool hasMaybeFreed = false;
+    bool hasUnknown = false;
+
+    const auto pointerState = state.getPointerState(id);
+    const auto pointer = state.getPointer(id);
+
+
+    if(pointer == nullptr) {
+        return UAFResult::UNKNOWN;
+    }
+
+    if(pointer->state == PointerState::NULLPTR) {
+        return UAFResult::SAFE;
+    }
+
+    if(pointer->targets.empty()) {
+        return UAFResult::UNKNOWN;
+    }
+    
+   
+    for (const auto allocationId : pointer->targets) {
+    const auto it = state.allocations.find(allocationId);
+    
+    if (it == state.allocations.end()) {
+    hasUnknown = true;
+    continue;
+    }
+
+    const auto& allocation = it->second;
+
+    if (!allocation.isHeap) {
+    return UAFResult::UNKNOWN;
+    }
+
+    switch (allocation.state) {
+    case AllocationState::LIVE:
+        hasLive = true;
+        //алокація ще існує
+        break;
+
+    case AllocationState::FREED:
+        hasFreed = true;
+        //aлокацію вже звільнили
+        break;
+
+    case AllocationState::MAYBE_FREED:
+        hasMaybeFreed = true;
+        //невідомо чи її вже звільнили
+        break;
+
+    case AllocationState::ESCAPED:
+        hasUnknown = true;
+        //aлокація вийшла за межі контролю аналізатора
+        break;
+
+    case AllocationState::UNKNOWN:
+        hasUnknown = true;
+        //cтан невідомий.
+        break;
+    }
+
+    }
+
+    if (hasLive && !hasFreed && !hasMaybeFreed && !hasUnknown) {
+    return UAFResult::SAFE;
+    }
+
+    if (!hasLive && hasFreed && !hasMaybeFreed && !hasUnknown) {
+    return UAFResult::DOUBLE_FREE;
+    }
+
+    else {
+        return UAFResult::UNKNOWN;
+    }
+
+
+    return UAFResult::UNKNOWN;
+
+}
+
+

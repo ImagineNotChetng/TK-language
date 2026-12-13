@@ -51,7 +51,7 @@ target_include_directories(tklc PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/lexer
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis/semantic
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/file
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/parser
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/parser
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/middleend/ir
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis/safetifier
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/ast
