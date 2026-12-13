@@ -1,5 +1,6 @@
-#include "lexer.hxx"
-#include "../file/file.hxx"
+#include "lexer/lexer.hxx"
+#include "file/file.hxx"
+#include "file/sourcepos.hxx"
 #include <cctype>
 #include <utility>
 
@@ -12,13 +13,13 @@ char lexer::advance() {
 
     if (c == '\n')
     {
-        ++line;
-        column = 1;
+        ++spos.line;
+        spos.column = 1;
     }
 
     else
     {
-        ++column;
+        ++spos.column;
     }
 
     return c;
@@ -448,8 +449,8 @@ std::vector<token> lexer::mainlexer(const std::string& source)
     current = 0;
     start = 0;
 
-    line = 1;
-    column = 1;
+    spos.line = 1;
+    spos.column = 1;
 
     while (current < src.size())
     {

@@ -3,10 +3,15 @@
 #include "safetifier/state/memory_state.h"
 #include "safetifier/CFG/engine/edge.h"
 #include "ir/ir.hxx"
+#include <string>
 
 class analyzeUAF {
     private:
     MemoryState& memory;
+    enum class messtype {
+        WARNING,
+        ERROR
+    };
 
     UAFResult analyzePointer(
         VariableId id,
@@ -31,7 +36,7 @@ class analyzeUAF {
         const MemoryState& state
     ) const;
 
-    UAFResult analyzeCall(
+    std::vector<UAFResult> analyzeCall(
     const IRInstruction& instruction,
     const MemoryState& state
     ) const;
@@ -40,5 +45,9 @@ class analyzeUAF {
     const IRInstruction& instruction,
     const MemoryState& state
     ) const;
+
+    std::string reportUAF(
+    const std::string& message,
+    const messtype messageType);
     
 };

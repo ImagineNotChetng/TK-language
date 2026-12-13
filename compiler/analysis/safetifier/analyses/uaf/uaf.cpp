@@ -1,6 +1,24 @@
 #include "safetifier/analyses/uaf/uaf_metods.h"
 #include "safetifier/analyses/uaf/uafState.h"
 #include <algorithm>
+#include <iostream>
+
+std::string analyzeUAF::reportUAF(const std::string& message,
+     const messtype messageType) {
+    std::string type;
+    if(messageType == messtype::ERROR) {
+        type = "ERROR";
+    }
+    else if(messageType == messtype::WARNING) {
+        type = "WARNING";
+    }
+    std::cerr 
+    << '(' << type << ')' <<
+     "[SAFETIFIER/UAF Analyzer]: "
+      << message << std::endl;
+
+    return message;
+}
 
 AllocationState analyzeUAF::getAllocationState(
     VariableId id
@@ -386,4 +404,58 @@ UAFResult analyzeUAF::analyzeFree(
 
 }
 
+
+
+
+std::vector<UAFResult> analyzeUAF::analyzeCall(
+    const IRInstruction& instruction,
+    const MemoryState& state
+) const 
+{
+const auto opcode = instruction.opcode;
+std::vector<UAFResult> results;
+
+if(opcode != IRcode::CALL) {
+    results.push_back(UAFResult::UNKNOWN);
+    return results;
+}
+
+if(instruction.operands.size() == 0) {
+    results.push_back(UAFResult::UNKNOWN);
+    return results;
+}
+
+for(const auto& operand : instruction.operands) {
+    if(operand.type != IRType::PTR) {
+        continue;
+    }
+
+const auto pointerState = state.getPointerState(operand.id);
+
+switch(pointerState) {
+    case PointerState::DANGLING: {
+        results.push_back(UAFResult::USE_AFTER_FREE);
+        continue;
+    }
+
+    case PointerState::NULLPTR: {
+        results.push_back(UAFResult::SAFE);
+    }
+
+    case PointerState::VALID: {
+        results.push_back(UAFResult::SAFE);
+    }
+
+    default: {
+        results.push_back(UAFResult::UNKNOWN);
+    }
+
+}
+
+}
+auto unknowns = std::count(results.begin(), results.end(), UAFResult::UNKNOWN);
+
+
+return results;
+}
 

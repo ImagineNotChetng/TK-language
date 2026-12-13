@@ -29,8 +29,7 @@ class lexer {
     token readstr();
     token readchar();
 
-    int line = 1;
-    int column = 1;
+    
     std::size_t current = 0;
     std::size_t start = 0;    
 
