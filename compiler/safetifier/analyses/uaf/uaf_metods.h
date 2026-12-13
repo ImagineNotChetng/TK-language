@@ -26,4 +26,19 @@ class analyzeUAF {
         const IRInstruction& instruction,
          const MemoryState& state) const;
     
+    UAFResult analyzeFree(
+        VariableId id,
+        const MemoryState& state
+    ) const;
+
+    UAFResult analyzeCall(
+    const IRInstruction& instruction,
+    const MemoryState& state
+    ) const;
+
+    UAFResult analyzeReturn(
+    const IRInstruction& instruction,
+    const MemoryState& state
+    ) const;
+    
 };

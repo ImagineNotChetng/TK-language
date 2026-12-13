@@ -1,6 +1,6 @@
 #include "safetifier/analyses/uaf/uaf_metods.h"
 #include "safetifier/analyses/uaf/uafState.h"
-
+#include <algorithm>
 
 AllocationState analyzeUAF::getAllocationState(
     VariableId id
@@ -247,3 +247,53 @@ UAFResult analyzeUAF::analyzeInstruction(
 }
 
 
+UAFResult analyzeUAF::analyzeReturn(
+    const IRInstruction &instruction,
+    const MemoryState &state
+) const 
+{
+if(instruction.opcode != IRcode::RET) {
+    return UAFResult::UNKNOWN;
+}
+
+if(instruction.operands.empty()) {
+    return UAFResult::UNKNOWN;
+}
+
+if(instruction.operands.size() > 1) {
+    return UAFResult::UNKNOWN;
+}
+
+const auto operand = instruction.operands[0];
+
+if(operand.type != IRType::PTR) {
+    return UAFResult::SAFE;
+}
+const auto pointerState = state.getPointerState(operand.id);
+
+switch(pointerState)
+{
+
+case PointerState::DANGLING: {
+return UAFResult::USE_AFTER_FREE;
+}
+
+case PointerState::NULLPTR: {
+return UAFResult::SAFE;
+}
+
+case PointerState::VALID: {
+return UAFResult::SAFE;
+}
+
+case PointerState::UNKNOWN: {
+return UAFResult::UNKNOWN;
+}
+
+default: {
+    return UAFResult::UNKNOWN;
+}
+}
+
+return UAFResult::UNKNOWN;
+}

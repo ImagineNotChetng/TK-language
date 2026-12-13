@@ -1,6 +1,6 @@
 #pragma once
 #include "safetifier/CFG/engine/cfg.hxx"
-#include "safetifier/CFG/errorEngine/throwError.h"
+#include "safetifier/CFG/errors/throwError.h"
 #include "safetifier/CFG/engine/edge.h"
 #include "ir/ir.hxx"
 #include "safetifier/state/memory_state.h"
