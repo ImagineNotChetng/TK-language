@@ -5,6 +5,7 @@
 enum class UAFResult {
     SAFE,
     USE_AFTER_FREE,
+    DOUBLE_FREE,
     POSSIBLE_UAF,
     UNKNOWN
 };

@@ -9,51 +9,55 @@ project(tklc
 )
 
 add_executable(tklc
+# compiler/analysis/
 
-    # source loader for reading source files
-    file/source_loader.cxx
+# safetifier | compiler/analysis/safetifier/
+compiler/analysis/safetifier/analyses/uaf/uaf.cpp
+compiler/analysis/safetifier/CFG/analysis/cfg.cpp
+compiler/analysis/safetifier/CFG/analysis/dataflow/dataflow.cxx
+compiler/analysis/safetifier/CFG/analysis/dataflow/dataflowstate.cxx
+compiler/analysis/safetifier/CFG/analysis/dataflow/transferFunctions.cxx
+compiler/analysis/safetifier/CFG/analysis/dataflow/solver/solver.cxx
+compiler/analysis/safetifier/CFG/errors/throwError.cpp
+compiler/analysis/safetifier/state/allocation.cxx
+compiler/analysis/safetifier/state/pointer.cpp
+compiler/analysis/safetifier/memory_state_merging.cpp
 
-    # IR
-    ir/allocfree.cxx
-    ir/ir.cxx
+# semantic | compiler/analysis/semantic/
+compiler/analysis/semantic/analyzer/analyzer.cxx
+compiler/analysis/semantic/symbol/symbol.cxx
+compiler/analysis/semantic/symboltable/smb.cxx
+compiler/analysis/semantic/Type/type.cxx
 
-    # lexer
-    lexer/lexer.cxx
+# file and get source | compiler/frontend/file/
+compiler/frontend/file/file.cxx
+compiler/frontend/file/source_loader.cxx
 
-    #parser
-    parser/memory.cxx
-    
-    # get file source
-    file/file.cxx
-    # parser
-    parser/parser.cxx
-    # semantic analysis
-    semantic/analyzer/analyzer.cxx
-    semantic/symboltable/smb.cxx
-    semantic/symbol/symbol.cxx
-    semantic/Type/type.cxx
+# lexer | compiler/frontend/lexer/
+compiler/frontend/lexer/lexer.cxx
 
-    # safetifier
-    safetifier/state/pointer.cpp
-    safetifier/state/allocation.cxx
-    safetifier/state/memory_state_merging.cpp
-    safetifier/CFG/analysis/dataflow/dataflow.cxx
-    safetifier/CFG/analysis/dataflow/dataflowstate.cxx
-    safetifier/CFG/analysis/dataflow/transferFunctions.cxx
-    safetifier/CFG/analysis/cfg.cpp
-    safetifier/CFG/analysis/dataflow/solver/solver.cxx
-    
+# parser | compiler/frontend/parser/
+compiler/frontend/parser/memory.cxx
+compiler/frontend/parser/parser.cxx
+
+# IR | compiler/middleend/ir/
+compiler/middleend/ir/ir.cxx
+compiler/middleend/ir/allocfree.cxx
+
+
 )
 
 target_include_directories(tklc PUBLIC 
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/lexer
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/semantic
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/file
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/lexer
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis/semantic
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/file
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/parser
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/ir
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/safetifier
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/ast
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/middleend/ir
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis/safetifier
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/ast
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/middleend
 )
 
 
@@ -64,8 +68,8 @@ if(BUILD_TESTING)
 
     add_executable(lexer_test
         tests/test_lexer.cxx
-        lexer/lexer.cxx
-        file/file.cxx
+        compiler/frontend/lexer/lexer.cxx
+        compiler/frontend/file/file.cxx
     )
     
     add_test(
@@ -75,8 +79,8 @@ if(BUILD_TESTING)
 
 
     target_include_directories(lexer_test PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/lexer
-        ${CMAKE_CURRENT_SOURCE_DIR}/file
+        ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/file
+        ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/lexer
     )
 
     
