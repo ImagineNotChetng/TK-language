@@ -9,55 +9,53 @@ project(tklc
 )
 
 add_executable(tklc
-# compiler/analysis/
+    # safetifier | compiler/tkc_static_analysis/safetifier/
+    compiler/tkc_static_analysis/safetifier/analyses/uaf/uaf.cpp
+    compiler/tkc_static_analysis/safetifier/CFG/analysis/cfg.cpp
+    compiler/tkc_static_analysis/safetifier/CFG/analysis/dataflow/dataflow.cxx
+    compiler/tkc_static_analysis/safetifier/CFG/analysis/dataflow/dataflowstate.cxx
+    compiler/tkc_static_analysis/safetifier/CFG/analysis/dataflow/transferFunctions.cxx
+    compiler/tkc_static_analysis/safetifier/CFG/analysis/dataflow/solver/solver.cxx
+    compiler/tkc_static_analysis/safetifier/CFG/errors/throwError.cpp
+    compiler/tkc_static_analysis/safetifier/state/allocation.cxx
+    compiler/tkc_static_analysis/safetifier/state/pointer.cpp
+    compiler/tkc_static_analysis/safetifier/state/memory_state_merging.cpp
 
-# safetifier | compiler/analysis/safetifier/
-compiler/analysis/safetifier/analyses/uaf/uaf.cpp
-compiler/analysis/safetifier/CFG/analysis/cfg.cpp
-compiler/analysis/safetifier/CFG/analysis/dataflow/dataflow.cxx
-compiler/analysis/safetifier/CFG/analysis/dataflow/dataflowstate.cxx
-compiler/analysis/safetifier/CFG/analysis/dataflow/transferFunctions.cxx
-compiler/analysis/safetifier/CFG/analysis/dataflow/solver/solver.cxx
-compiler/analysis/safetifier/CFG/errors/throwError.cpp
-compiler/analysis/safetifier/state/allocation.cxx
-compiler/analysis/safetifier/state/pointer.cpp
-compiler/analysis/safetifier/memory_state_merging.cpp
+    # semantic | compiler/tkc_static_analysis/semantic/
+    compiler/tkc_static_analysis/semantic/analyzer/analyzer.cxx
+    compiler/tkc_static_analysis/semantic/symbol/symbol.cxx
+    compiler/tkc_static_analysis/semantic/symboltable/smb.cxx
+    compiler/tkc_static_analysis/semantic/Type/type.cxx
 
-# semantic | compiler/analysis/semantic/
-compiler/analysis/semantic/analyzer/analyzer.cxx
-compiler/analysis/semantic/symbol/symbol.cxx
-compiler/analysis/semantic/symboltable/smb.cxx
-compiler/analysis/semantic/Type/type.cxx
+    # file and get source | compiler/tkc_frontend/common/
+    compiler/tkc_frontend/common/file/file.cxx
+    compiler/tkc_frontend/common/getSource/source_loader.cxx
 
-# file and get source | compiler/frontend/common/
-compiler/frontend/common/file/file.cxx
-compiler/frontend/common/getSource/source_loader.cxx
+    # lexer | compiler/tkc_frontend/lexer/
+    compiler/tkc_frontend/lexer/lexer.cxx
 
-# lexer | compiler/frontend/lexer/
-compiler/frontend/lexer/lexer.cxx
+    # parser | compiler/tkc_frontend/parser/
+    compiler/tkc_frontend/parser/memory.cxx
+    compiler/tkc_frontend/parser/parser.cxx
 
-# parser | compiler/frontend/parser/
-compiler/frontend/parser/memory.cxx
-compiler/frontend/parser/parser.cxx
-
-# IR | compiler/middleend/ir/
-compiler/middleend/ir/ir.cxx
-compiler/middleend/ir/allocfree.cxx
-
-
+    # IR | compiler/tkc_ir_middleend/ir/
+    compiler/tkc_ir_middleend/ir/ir.cxx
+    compiler/tkc_ir_middleend/ir/allocfree.cxx
 )
 
-target_include_directories(tklc PUBLIC 
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/lexer
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis/semantic
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/common
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/parser
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/middleend/ir
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis/safetifier
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/ast
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/middleend
+target_include_directories(tklc PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/lexer
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis/semantic
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common/file
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common/getSource
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/parser
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_ir_middleend/ir
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis/safetifier
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/ast
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_ir_middleend
 )
 
 
@@ -68,10 +66,10 @@ if(BUILD_TESTING)
 
     add_executable(lexer_test
         tests/test_lexer.cxx
-        compiler/frontend/lexer/lexer.cxx
-        compiler/frontend/file/file.cxx
+        compiler/tkc_frontend/lexer/lexer.cxx
+        compiler/tkc_frontend/common/file/file.cxx
     )
-    
+
     add_test(
         NAME lexer_test
         COMMAND lexer_test
@@ -79,9 +77,10 @@ if(BUILD_TESTING)
 
 
     target_include_directories(lexer_test PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/file
-        ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/lexer
+        ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common/file
+        ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/lexer
     )
 
-    
+
 endif()
+
