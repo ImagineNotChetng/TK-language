@@ -28,8 +28,9 @@ cfgBuild::build()  --->  control_flow_graph (blocks + edges + entry)
                                                    v
                                           MemoryState result
 
-MemoryStateMerger is available as a separate merge utility; a fixed-point
-solver that connects these pieces is not implemented yet.
+MemoryStateMerger is available as a separate merge utility. `DataFlowSolver`
+connects the state merge and transfer operations in a worklist iteration.
+The modeled transfer behavior remains partial.
 ```
 
 ## 2. Source layout
@@ -283,13 +284,13 @@ The merged `nextAllocationId` is the maximum of the two input counters.
 
 ## 9. Worklist container
 
-`cfg::worklist` contains a FIFO `std::queue<blockId>` and an `unordered_set` named `doned`.
+`cfg::worklist` contains a FIFO `std::queue<blockId>` and an `unordered_set` named `inQueue`.
 
-- `push(id)` queues an ID only when inserting it into `doned` succeeds.
-- `pop()` removes and returns the next queued ID; it throws if the queue is empty.
+- `push(id)` queues an ID only when it is not already waiting in the queue.
+- `pop()` removes and returns the next queued ID, clears it from `inQueue`, and throws if the queue is empty.
 - `empty()` checks whether the queue is empty.
 
-`doned` is not cleared when an ID is popped. Consequently, the same block cannot be queued a second time during the lifetime of the worklist object. This is a one-time deduplicating queue, not yet a re-enqueue-capable dataflow worklist.
+Because `pop()` clears the ID from `inQueue`, a processed block can be queued again when one of its predecessors changes.
 
 ## 10. Implementation status and limitations
 
@@ -300,8 +301,8 @@ The following distinctions are important when using or extending this code:
 3. **Per-block state storage is implemented.** `IN`/`OUT` states can be set, retrieved, cloned, and compared.
 4. **Instruction/block transfer primitives are implemented, but are partial.** The dispatcher currently handles allocation, deallocation, and unknown pointer results from `LOAD`/`CALL`; several specialized helpers are not wired into it.
 5. **State merging is implemented as a separate utility.** The current merge behavior for values present on only one side is described above.
-6. **A complete fixed-point solver is not present in the inspected CFG analysis files.** There is no orchestration routine that initializes states, merges predecessor `OUT` states into a block's `IN`, runs `transferBlock`, compares old/new states, and requeues successors until convergence.
-7. **The current `worklist` cannot requeue a processed block.** Its `doned` set remembers every block ever pushed.
+6. **A worklist solver is present.** `DataFlowSolver::solve()` initializes the entry state, merges predecessor outputs, runs block transfer, and queues successors when output changes.
+7. **Analysis coverage remains partial.** Transfer behavior and memory-state merging are limited to the operations currently modeled; solver presence alone does not imply complete memory-safety detection.
 8. **CFG-specific CTest coverage is not registered in the current `CMakeLists.txt`.** The visible CTest target there is `lexer_test`.
 
 Other current assumptions include:
@@ -332,7 +333,7 @@ const std::vector<cfg::blockId> rpo =
     analysis.reversePostOrder(graph, entry);
 ```
 
-This example builds and queries the graph. It does **not** run a complete memory-safety dataflow analysis to convergence.
+This example builds and queries the graph. To run the implemented dataflow pass, use `DataFlowSolver::solve()` with an initial `MemoryState`; the pass is still limited by the transfer functions and memory model described above.
 
 ## 12. Validation and errors
 

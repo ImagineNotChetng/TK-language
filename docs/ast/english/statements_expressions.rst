@@ -24,11 +24,11 @@ TK-Language separates AST nodes into two primary hierarchies:
 
 The AST implementation is located in:
 
-- ``compiler/frontend/ast/ast.hxx``
-- ``compiler/frontend/ast/exprs.hxx``
-- ``compiler/frontend/ast/stmts.hxx``
-- ``compiler/frontend/parser/parser.hxx``
-- ``compiler/frontend/parser/parser.cxx``
+- ``compiler/tkc_frontend/ast/ast.hxx``
+- ``compiler/tkc_frontend/ast/exprs.hxx``
+- ``compiler/tkc_frontend/ast/stmts.hxx``
+- ``compiler/tkc_frontend/parser/parser.hxx``
+- ``compiler/tkc_frontend/parser/parser.cxx``
 
 AST Architecture
 ----------------

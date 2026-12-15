@@ -3,12 +3,12 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-project(tklc
+project(tkc
     VERSION 1.0
     LANGUAGES CXX
 )
 
-add_executable(tklc
+add_executable(tkc
     # safetifier | compiler/tkc_static_analysis/safetifier/
     compiler/tkc_static_analysis/safetifier/analyses/uaf/uaf.cpp
     compiler/tkc_static_analysis/safetifier/CFG/analysis/cfg.cpp
@@ -43,7 +43,7 @@ add_executable(tklc
     compiler/tkc_ir_middleend/ir/allocfree.cxx
 )
 
-target_include_directories(tklc PUBLIC
+target_include_directories(tkc PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/lexer
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis/semantic
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common

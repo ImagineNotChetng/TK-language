@@ -24,11 +24,11 @@ TK-Language розділяє вузли AST на дві основні ієра�
 
 Реалізація AST розташована у файлах:
 
-- ``compiler/frontend/ast/ast.hxx``
-- ``compiler/frontend/ast/exprs.hxx``
-- ``compiler/frontend/ast/stmts.hxx``
-- ``compiler/frontend/parser/parser.hxx``
-- ``compiler/frontend/parser/parser.cxx``
+- ``compiler/tkc_frontend/ast/ast.hxx``
+- ``compiler/tkc_frontend/ast/exprs.hxx``
+- ``compiler/tkc_frontend/ast/stmts.hxx``
+- ``compiler/tkc_frontend/parser/parser.hxx``
+- ``compiler/tkc_frontend/parser/parser.cxx``
 
 Архітектура AST
 ---------------

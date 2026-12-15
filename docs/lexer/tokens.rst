@@ -24,8 +24,8 @@ Each token contains two fields:
 
 The lexer is implemented in:
 
-- ``compiler/frontend/lexer/lexer.hxx``
-- ``compiler/frontend/lexer/lexer.cxx``
+- ``compiler/tkc_frontend/lexer/lexer.hxx``
+- ``compiler/tkc_frontend/lexer/lexer.cxx``
 
 Token Structure
 ---------------
