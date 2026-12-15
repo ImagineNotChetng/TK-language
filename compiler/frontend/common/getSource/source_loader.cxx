@@ -1,5 +1,5 @@
 
-#include "src_loader.hxx"
+#include "source_loader.hxx"
 #include "file.hxx"
 
 #include <algorithm>

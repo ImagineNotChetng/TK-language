@@ -2,7 +2,7 @@
 #pragma once
 
 
-#include "../lexer/lexer.hxx"
+#include "lexer/lexer.hxx"
 
 #include <filesystem>
 #include <vector>

@@ -1,5 +1,5 @@
 #include "file.hxx"
-#include "file/sourcepos.hxx"
+#include "common/sourcepos.hxx"
 
 #include <fstream>
 #include <sstream>
@@ -8,8 +8,9 @@
 
 
 std::string file::readFile(const std::string& path) {
+    
     // Check file extension
-    spos.filename = path;
+    spos.setFilename(path);
     std::filesystem::path filepath(path);
     std::string extension = filepath.extension().string();
 

@@ -29,9 +29,9 @@ compiler/analysis/semantic/symbol/symbol.cxx
 compiler/analysis/semantic/symboltable/smb.cxx
 compiler/analysis/semantic/Type/type.cxx
 
-# file and get source | compiler/frontend/file/
-compiler/frontend/file/file.cxx
-compiler/frontend/file/source_loader.cxx
+# file and get source | compiler/frontend/common/
+compiler/frontend/common/file/file.cxx
+compiler/frontend/common/getSource/source_loader.cxx
 
 # lexer | compiler/frontend/lexer/
 compiler/frontend/lexer/lexer.cxx
@@ -50,7 +50,7 @@ compiler/middleend/ir/allocfree.cxx
 target_include_directories(tklc PUBLIC 
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/lexer
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis/semantic
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/file
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/common
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/frontend/parser
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/middleend/ir
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/analysis/safetifier

@@ -1,4 +1,4 @@
-#include "safetifier/analyses/uaf/uaf_metods.h"
+#include "safetifier/analyses/uaf/uaf_methods.h"
 #include "safetifier/analyses/uaf/uafState.h"
 #include <algorithm>
 #include <iostream>
@@ -458,4 +458,6 @@ auto unknowns = std::count(results.begin(), results.end(), UAFResult::UNKNOWN);
 
 return results;
 }
+
+
 
