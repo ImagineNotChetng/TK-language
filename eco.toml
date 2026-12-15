@@ -1,0 +1,63 @@
+
+[project]
+name = "TK-Language"
+id = "tk-language"
+version = "0.1.0"
+description = "A low-level programming language and compiler developed by TKI."
+license = "TKIPL-1.0"
+authors = ["r4351546-source", "Stani"]
+repository = "https://github.com/r4351546-source/TK-language"
+homepage = "https://tkifoundation.vercel.app/projects/tk-language"
+
+[language]
+name = "TK"
+standard = "TK-Language"
+source_extension = ".tk", ".tkl"
+header_extension = ".tk", ".tkl"
+implementation_language = "C++"
+implementation_standard = "C++20"
+
+[build]
+system = "cmake"
+minimum_cmake_version = "3.20"
+entry = "CMakeLists.txt"
+source_directory = "compiler"
+test_directory = "tests"
+documentation_directory = "docs"
+
+[compiler]
+name = "tkc"
+architecture = "modular"
+
+[compiler.components]
+source_loader = true
+lexer = true
+parser = true
+ast = true
+semantic_analyzer = true
+type_system = true
+memory_operations = true
+safetifier = true
+ir_builder = true
+codegen = false
+
+[compiler.targets]
+x86_64 = "planned"
+arm64 = "planned"
+
+[features]
+safetifier = true
+limits = "planned"
+temp = "planned"
+ods = "planned"
+explicit_memory_management = true
+type_inference = "planned"
+
+[development]
+branch = "stabletk"
+tests = true
+ci = true
+
+[roadmap]
+self_hosting = "planned"
+standard_library = "planned"
