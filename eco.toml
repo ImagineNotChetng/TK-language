@@ -12,8 +12,8 @@ homepage = "https://tkifoundation.vercel.app/projects/tk-language"
 [language]
 name = "TK"
 standard = "TK-Language"
-source_extension = ".tk", ".tkl"
-header_extension = ".tk", ".tkl"
+source_extension = ".tk and .tkl"
+header_extension = ".tk and .tkl"
 implementation_language = "C++"
 implementation_standard = "C++20"
 
