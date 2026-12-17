@@ -1,310 +1,202 @@
-# TKIPL — TK Initiative Public License
-**Version 1.0**
 
-Copyright (c) 2026 r4351546-source
-
-All rights reserved under the terms of this license.
-
----
-
-## 1. Purpose and Philosophy
-
-TKIPL (TK Initiative Public License) is a license created for projects developed under the **TK Initiative (TKI — Toolchain Kit Initiative)**.
-
-Its purpose is to allow software to be used, studied, modified, redistributed, integrated and commercially developed while preserving original authorship, source-code availability and the rights granted by this license.
-
-This license applies to software, libraries, compilers, development tools, documentation and other materials explicitly distributed under TKIPL.
-
-## 2. Definitions
-
-For the purposes of this license:
-
-- **Original Author** — the person or entity that owns the copyright to the original licensed work.
-- **Licensed Work** — any software or other material distributed under TKIPL.
-- **Derivative Work** — a modified, extended, adapted or otherwise derived version of a Licensed Work.
-- **Fork** — an independently maintained version of a Licensed Work or another fork.
-- **Distribution** — making a copy of a Licensed Work or Derivative Work available to another person or entity.
-- **Source Code** — the preferred form of a work for making modifications.
-- **Commercial Use** — use intended to generate revenue or provide a commercial benefit.
-- **Private Use** — use within an individual or organization without distributing the work outside its internal environment.
-- **Cloud Service** — a service that provides users with functionality through a network.
-
-## 3. Permissions
-
-Subject to the conditions of this license, every recipient is granted permission to:
-
-1. Use the Licensed Work for personal, educational, research, governmental, military and commercial purposes.
-2. Study and modify the source code.
-3. Create Derivative Works and Forks.
-4. Create Forks of Forks without restrictions on their depth.
-5. Redistribute original and modified versions.
-6. Integrate the Licensed Work into operating systems, programming languages, compilers, SDKs, APIs and other software.
-7. Distribute the Licensed Work through package managers, repositories, software stores and release platforms.
-8. Create and distribute commercial open-source products based on the Licensed Work.
-9. Charge for subscriptions, hosting, technical support, additional services and infrastructure, provided that the source-code requirements of this license are respected.
-10. Use the Licensed Work in artificial intelligence products, frameworks and models, including training AI models on its source code.
-11. Create educational materials, books, courses, tutorials and documentation containing the Licensed Work.
-12. Remove or replace individual components of the Licensed Work in Derivative Works.
-
-No additional permission is required for the activities listed above unless another section of this license explicitly requires it.
-
-## 4. Source Code Availability
-
-### 4.1 Distribution Requirement
-
-When distributing a product containing a Licensed Work or Derivative Work, the distributor must make the complete corresponding source code of all TKIPL-licensed components available to recipients free of charge.
-
-This requirement applies to:
-- Original TKIPL code included in the product.
-- Modifications and extensions made to TKIPL-licensed components.
-- Other code that forms part of a Derivative Work under TKIPL.
-
-Independent components that are not derived from TKIPL code do not need to have their source code disclosed and may remain proprietary, subject to the other conditions of this license.
-
-This license does not require disclosure of the source code of an entire product solely because it incorporates TKIPL-licensed components.
-
-### 4.2 Binary Distribution
-
-Binary distributions, including `.exe`, `.dll`, `.so` and other compiled formats, are permitted.
-
-A binary distribution must provide:
-
-- A reference to TKIPL.
-- Acknowledgment of the original author.
-- A link to the complete license text.
-- Access to the complete corresponding source code.
-
-The full license text does not need to be embedded directly into the binary.
-
-### 4.3 Cloud and Network Services
-
-If a Licensed Work or Derivative Work is used to provide a Cloud Service, the complete corresponding source code of the service must be made available to its users free of charge.
-
-### 4.4 Private and Internal Use
-
-Private use, internal development and internal modification are permitted without publishing source code, provided that the work is not distributed or made available as a Cloud Service.
-
-Companies may maintain private repositories and make internal modifications without publishing them under this section.
-
-## 5. Commercial Restrictions
-
-### 5.1 Commercial Open Products
-
-Commercial products are permitted when their complete corresponding source code remains available under the requirements of this license.
-
-Paid subscriptions, hosting, support, additional services and infrastructure are permitted.
-
-### 5.2 Closed Commercial Products
-
-Distribution of closed-source commercial products containing or derived from TKIPL code is prohibited unless separate permission is obtained from the Original Author.
-
-### 5.3 Private Commercial Use
-
-Private commercial use within an organization is permitted without publishing internal source code, provided that the work is not distributed or offered as a Cloud Service.
-
-### 5.4 Advertising
-
-Advertising-based monetization is prohibited.
-
-Products distributed under TKIPL must not generate revenue through embedded advertisements or advertising displays.
-
-### 5.5 Paid Source-Code Access
-
-Charging users for access to the source code of a distributed Licensed Work or Derivative Work is prohibited.
-
-The corresponding source code must remain freely accessible.
-
-Charging for separate services, support, hosting and additional functionality is permitted.
-
-### 5.6 Resale of Unmodified Code
-
-Reselling the original Licensed Work as a standalone product without meaningful modification or additional functionality is prohibited.
-
-## 6. Proprietary Components and Linking
-
-### 6.1 Separate Proprietary Components
-
-Separate proprietary components that are not derived from TKIPL code may be included in products under the following conditions:
-
-- They must remain genuinely separate from the Licensed Work.
-- Their inclusion must not be used to bypass the requirements of TKIPL.
-- Closed proprietary components may only be used in noncommercial products without separate permission.
-
-### 6.2 Static and Dynamic Linking
-
-Using TKIPL libraries or components through static or dynamic linking in a closed-source product requires separate permission from the Original Author.
-
-This applies to static linking and dynamic linking, including `.dll` and `.so` libraries.
-
-### 6.3 Open Products
-
-Open products may integrate TKIPL components without additional permission, provided that the resulting product complies with this license.
-
-## 7. Copyleft and Derivative Works
-
-All Derivative Works containing or based on TKIPL code must be distributed under TKIPL.
-
-When TKIPL code is combined into a single Derivative Work, the resulting combined project must use TKIPL.
-
-Separate, independent components that are not derived from TKIPL code are not automatically subject to this requirement, subject to Section 6.
-
-Forks of any depth are permitted.
-
-## 8. Copyright and Attribution
-
-The original authorship of the Licensed Work must not be removed, concealed or misrepresented.
-
-Every distribution must:
-
-1. Preserve the original copyright notices.
-2. Include acknowledgment of the Original Author.
-3. Include the original author in the Credits section or equivalent documentation.
-4. Provide a reference to TKIPL.
-
-Fork authors may add their own copyright notices and acknowledgments.
-
-Fork authors may change the project's name, logo, interface and branding, but must retain a visible reference to TKI within the product.
-
-Original authorship must remain in the Credits section.
-
-## 9. Modification Notices
-
-Modified versions must clearly indicate that changes have been made.
-
-A brief description of the modifications must be provided.
-
-A complete CHANGELOG is not mandatory.
-
-## 10. Trademarks and Branding
-
-This license does not grant ownership of or unrestricted rights to TKI trademarks, logos or branding.
-
-Third parties may refer to TKI and TKIPL to identify the origin or compatibility of software, provided that such references are truthful.
-
-Forks must not be presented as official TKI products unless explicitly authorized.
-
-The name TKIPL may be used to indicate compatibility with this license when such compatibility is genuine.
-
-## 11. Additional Licensing Terms and EULAs
-
-Additional EULAs and licensing agreements may be used alongside TKIPL.
-
-However, no additional agreement may revoke, restrict, override or otherwise invalidate rights granted by TKIPL.
-
-Any conflicting provision is not authorized by this license.
-
-## 12. Sublicensing
-
-Sublicensing the Licensed Work under another license requires separate permission from the Original Author.
-
-Derivative Works must otherwise remain under TKIPL.
-
-## 13. Patent Grant
-
-Each contributor grants recipients a non-exclusive, worldwide, royalty-free patent license under patent claims that the contributor owns or controls and that are necessarily infringed by the contributor's contribution alone or by its combination with the work to which it was submitted.
-
-This grant does not extend to patent claims covering independent modifications or other separate technologies.
-
-## 14. Privacy and Technical Restrictions
-
-### 14.1 Telemetry
-
-Telemetry and analytics collection are prohibited in products distributed under TKIPL.
-
-This includes collecting or transmitting usage statistics, behavioral analytics and diagnostic analytics.
-
-### 14.2 Crash Reports
-
-Crash reports and diagnostic error reports may only be transmitted after the user has given explicit consent.
-
-Automatic transmission must be disabled by default.
-
-### 14.3 DRM and Technical Restrictions
-
-DRM and technical restrictions that prevent users from exercising rights granted by TKIPL are prohibited.
-
-No technical measure may be used to restrict the rights granted by this license.
-
-## 15. Artificial Intelligence
-
-The use of TKIPL code in artificial intelligence systems is permitted.
-
-This includes:
-
-- Integration into AI products.
-- Use in local AI models.
-- Integration into AI frameworks.
-- Training machine learning models on TKIPL code.
-- Development of AI-assisted programming tools.
-
-All applicable requirements of TKIPL remain in force.
-
-## 16. Transfer and Sale of Projects
-
-Selling or transferring a project containing TKIPL code as a project requires separate permission from the Original Author.
-
-This provision does not automatically transfer the copyright ownership of the original Licensed Work.
-
-## 17. Removal of TKIPL Code
-
-A project may remove or replace TKIPL code in future versions.
-
-Previously distributed versions containing TKIPL code remain subject to the version of TKIPL under which they were originally distributed.
-
-Removing TKIPL code does not retroactively revoke rights granted for earlier versions.
-
-## 18. License Termination
-
-Any violation of the terms of this license results in permanent termination of the violator's rights under TKIPL.
-
-Correction of the violation does not automatically restore those rights.
-
-Only the Original Author may explicitly restore the terminated rights.
-
-Termination does not affect the rights of recipients who have independently complied with this license.
-
-## 19. Changes to the License
-
-Only the Original Author or an explicitly authorized party may publish or approve an official modified version of TKIPL.
-
-Third parties may create their own license texts, but must not present them as official TKIPL versions.
-
-Previously distributed works remain governed by the license version accompanying their distribution unless the Original Author explicitly provides otherwise.
-
-## 20. Applicable Law and International Scope
-
-TKIPL is intended for international use.
-
-It does not designate a single country's law as universally applicable.
-
-Copyright and other applicable legal matters shall be interpreted according to the relevant laws and international agreements applicable in the jurisdiction concerned.
-
-Nothing in this license is intended to override mandatory legal protections.
-
-## 21. Disclaimer of Warranty
-
-THE LICENSED WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
-
-THE ORIGINAL AUTHOR AND CONTRIBUTORS DISCLAIM ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO:
-
-- MERCHANTABILITY.
-- FITNESS FOR A PARTICULAR PURPOSE.
-- NON-INFRINGEMENT.
-- ACCURACY OR RELIABILITY.
-- ERROR-FREE OPERATION.
-
-The Original Author and contributors shall not be liable for damages arising from the use, modification, distribution or inability to use the Licensed Work, to the maximum extent permitted by applicable law.
-
-## 22. Final Provisions
-
-By using, modifying or distributing the Licensed Work, the recipient agrees to comply with the terms of TKIPL.
-
-If any provision of this license is held unenforceable, the remaining provisions shall remain in effect to the extent permitted by applicable law.
-
----
-
-**TKIPL — TK Initiative Public License**
-
-**Version:** 1.0  
-**Initiative:** TKI — Toolchain Kit Initiative  
-**Original Author:** [r4351546-source]  
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright (с) 2026 r4351546-source
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
