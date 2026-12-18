@@ -3,6 +3,10 @@ ir/ir.cxx
 ir/alloc_free.cxx
 )
 
-target_include_directories(
-${CMAKE_CURRENT_SOURCE_DIR}/
+target_link_libraries(
+tkc_ir
+PUBLIC
+tkc_includes
 )
+
+

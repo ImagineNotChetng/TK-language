@@ -5,8 +5,8 @@ symbol/symbol.cxx
 symboltable/smb.cxx
 )
 
-target_include_directories(
-tkc_safetifier 
+target_link_libraries(
+tkc_semantic
 PUBLIC
 tkc_includes
 )

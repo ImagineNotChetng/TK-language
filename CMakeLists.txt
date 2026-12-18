@@ -15,7 +15,7 @@ add_subdirectory(compiler/tkc_frontend/parser)
 add_subdirectory(compiler/tkc_ir_middleend)
 add_subdirectory(compiler/tkc_static_analysis/semantic)
 add_subdirectory(compiler/tkc_static_analysis/safetifier)
-add_subdirectory(compiler/tkc_frontend/common/)
+add_subdirectory(compiler/tkc_frontend/common)
 
 
 

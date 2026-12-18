@@ -4,7 +4,7 @@ add_subdirectory(state)
 add_subdirectory(cfg)
 add_subdirectory(analyses)
 
-target_include_directories(
+target_link_libraries(
 tkc_safetifier 
 PUBLIC
 tkc_includes

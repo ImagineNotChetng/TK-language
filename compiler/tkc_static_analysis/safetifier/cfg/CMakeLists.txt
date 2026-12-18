@@ -9,7 +9,7 @@ analysis/dataflow/transferFunctions.cxx
 analysis/dataflow/solver/solver.cxx
 )
 
-target_include_directories(
+target_link_libraries(
 tkc_sftr_cfg 
 PUBLIC
 tkc_includes
