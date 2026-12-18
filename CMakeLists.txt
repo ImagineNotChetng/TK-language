@@ -8,40 +8,34 @@ project(tkc
     LANGUAGES CXX
 )
 
-add_executable(tkc
-    # safetifier | compiler/tkc_static_analysis/safetifier/
-    compiler/tkc_static_analysis/safetifier/analyses/uaf/uaf.cpp
-    compiler/tkc_static_analysis/safetifier/CFG/analysis/cfg.cpp
-    compiler/tkc_static_analysis/safetifier/CFG/analysis/dataflow/dataflow.cxx
-    compiler/tkc_static_analysis/safetifier/CFG/analysis/dataflow/dataflowstate.cxx
-    compiler/tkc_static_analysis/safetifier/CFG/analysis/dataflow/transferFunctions.cxx
-    compiler/tkc_static_analysis/safetifier/CFG/analysis/dataflow/solver/solver.cxx
-    compiler/tkc_static_analysis/safetifier/CFG/errors/throwError.cpp
-    compiler/tkc_static_analysis/safetifier/state/allocation.cxx
-    compiler/tkc_static_analysis/safetifier/state/pointer.cpp
-    compiler/tkc_static_analysis/safetifier/state/memory_state_merging.cpp
+add_library(tkc_includes INTERFACE)
 
-    # semantic | compiler/tkc_static_analysis/semantic/
-    compiler/tkc_static_analysis/semantic/analyzer/analyzer.cxx
-    compiler/tkc_static_analysis/semantic/symbol/symbol.cxx
-    compiler/tkc_static_analysis/semantic/symboltable/smb.cxx
-    compiler/tkc_static_analysis/semantic/Type/type.cxx
+add_subdirectory(compiler/tkc_frontend/lexer)
+add_subdirectory(compiler/tkc_frontend/parser)
+add_subdirectory(compiler/tkc_ir_middleend)
+add_subdirectory(compiler/tkc_static_analysis/semantic)
+add_subdirectory(compiler/tkc_static_analysis/safetifier)
+add_subdirectory(compiler/tkc_frontend/common/)
 
-    # file and get source | compiler/tkc_frontend/common/
-    compiler/tkc_frontend/common/file/file.cxx
-    compiler/tkc_frontend/common/getSource/source_loader.cxx
 
-    # lexer | compiler/tkc_frontend/lexer/
-    compiler/tkc_frontend/lexer/lexer.cxx
 
-    # parser | compiler/tkc_frontend/parser/
-    compiler/tkc_frontend/parser/memory.cxx
-    compiler/tkc_frontend/parser/parser.cxx
 
-    # IR | compiler/tkc_ir_middleend/ir/
-    compiler/tkc_ir_middleend/ir/ir.cxx
-    compiler/tkc_ir_middleend/ir/allocfree.cxx
+target_include_directories(tkc_includes INTERFACE
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/lexer
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis/semantic
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common/file
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common/getSource
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/parser
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_ir_middleend/ir
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis/safetifier
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/ast
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend
+    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_ir_middleend
 )
+
+
 
 target_include_directories(tkc PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/lexer

@@ -1,4 +1,4 @@
-#include "safetifier/CFG/analysis/cfg.h"
+#include "safetifier/cfg/analysis/cfg.h"
 
 #include <algorithm>
 #include <stdexcept>
