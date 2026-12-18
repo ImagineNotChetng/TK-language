@@ -1,4 +1,4 @@
-#include "safetifier/analyses/uaf/uaf_methods.h"
+#include "uaf_methods.h"
 #include "safetifier/analyses/uaf/uafState.h"
 #include <algorithm>
 #include <iostream>

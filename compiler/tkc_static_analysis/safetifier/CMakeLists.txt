@@ -1,4 +1,6 @@
-add_library(tkc_safetifier STATIC)
+add_library(tkc_safetifier STATIC
+cfg/analysis/cfg.cpp
+)
 
 add_subdirectory(state)
 add_subdirectory(cfg)

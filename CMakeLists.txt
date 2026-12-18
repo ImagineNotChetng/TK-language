@@ -8,8 +8,6 @@ project(tkc
     LANGUAGES CXX
 )
 
-add_library(tkc_includes INTERFACE)
-
 add_subdirectory(compiler/tkc_frontend/lexer)
 add_subdirectory(compiler/tkc_frontend/parser)
 add_subdirectory(compiler/tkc_ir_middleend)
@@ -19,6 +17,9 @@ add_subdirectory(compiler/tkc_frontend/common)
 
 
 
+add_library(tkc_includes INTERFACE)
+
+# tkc_includes — shared library for include 
 
 target_include_directories(tkc_includes INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/lexer
@@ -37,20 +38,6 @@ target_include_directories(tkc_includes INTERFACE
 
 
 
-target_include_directories(tkc PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/lexer
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis/semantic
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common/file
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/common/getSource
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/parser
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_ir_middleend/ir
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis/safetifier
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend/ast
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_static_analysis
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_frontend
-    ${CMAKE_CURRENT_SOURCE_DIR}/compiler/tkc_ir_middleend
-)
 
 
 
@@ -60,7 +47,7 @@ if(BUILD_TESTING)
 
     add_executable(lexer_test
         tests/test_lexer.cxx
-        compiler/tkc_frontend/lexer/lexer.cxx
+        compiler/tkc_frontend/lexer/src/lexer.cxx
         compiler/tkc_frontend/common/file/file.cxx
     )
 

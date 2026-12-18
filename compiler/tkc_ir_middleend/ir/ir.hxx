@@ -5,9 +5,6 @@
 #include <optional>
 #include <variant>
 
-
-#include <variant>
-
 using IRConst = std::variant<
     int8_t,
     int16_t,
