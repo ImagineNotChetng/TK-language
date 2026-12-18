@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/tk-logo.png" alt="TK-Language Logo" width="220">TK-Language
+  <img src="assets/logo.png" alt="TK-Language Logo" width="220">TK-Language
 
 A programming language and compiler built as part of the Toolchain Kit Initiative.
 
